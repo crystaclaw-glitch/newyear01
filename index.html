@@ -3,31 +3,31 @@
 <meta name="claude:search" content="An interactive New Year 2027 greeting with fireworks. Tap to launch rockets, pop lucky stars, send a wish, flip fortune cards and open a letter.">
 <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Quicksand:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sky:#04122e;--ink:#eef5ff;--pink:#3d8bff;--teal:#7fe7ff;--gold:#cfdcee}
+:root{color-scheme:light;--sky:#ffe3ee;--ink:#7a2e52;--pink:#ff9cc6;--teal:#c94f86;--gold:#ffb6d2}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font:500 16px/1.6 Quicksand,sans-serif;touch-action:manipulation;user-select:none}
 video,canvas{position:fixed;inset:0;width:100%;height:100%}
-video{object-fit:cover;object-position:top;mix-blend-mode:screen;opacity:.85;pointer-events:none}
+video{object-fit:cover;object-position:top;filter:invert(1) hue-rotate(300deg);mix-blend-mode:multiply;opacity:.6;pointer-events:none}
 canvas{pointer-events:none;z-index:5}
 section{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:60px 22px 40px;text-align:center;overflow:auto;z-index:2}
 section.on{display:flex;animation:in .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes in{from{opacity:0;transform:scale(.8)}}
-h1,h2{font-family:"Berkshire Swash",cursive;font-weight:400;line-height:1.15;text-shadow:0 0 18px var(--pink),0 2px 8px #000}
+h1,h2{font-family:"Berkshire Swash",cursive;font-weight:400;line-height:1.15;text-shadow:0 0 18px #fff,0 2px 10px var(--pink)}
 h1{font-size:clamp(42px,13vw,90px)}h2{font-size:clamp(30px,8vw,50px)}
-p{max-width:34ch;text-shadow:0 2px 8px #000}
+p{max-width:34ch;text-shadow:0 1px 8px #fff}
 button,input{font:700 17px Quicksand,sans-serif;border-radius:40px;border:2px solid var(--gold);padding:13px 26px}
-button{background:var(--gold);color:#061a3d;cursor:pointer;box-shadow:0 0 22px #cfdcee88}
+button{background:var(--gold);color:#5c1d3c;cursor:pointer;box-shadow:0 0 22px #ff9cc688}
 button:active{transform:scale(.93)}button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-input{background:#04122ecc;color:var(--ink);width:min(330px,90vw);text-align:center;user-select:text}
-#count{font:400 130px "Berkshire Swash",cursive;text-shadow:0 0 30px var(--teal);min-height:200px}
+input{background:#fff9;color:var(--ink);width:min(330px,90vw);text-align:center;user-select:text}
+#count{font:400 130px "Berkshire Swash",cursive;text-shadow:0 0 30px var(--pink);min-height:200px}
 #box{position:relative;width:100%;max-width:420px;height:42vh}
-.star{position:absolute;background:none;border:0;box-shadow:none;padding:6px;font-size:44px;color:var(--gold);text-shadow:0 0 20px var(--gold);animation:float 2.2s ease-in-out infinite alternate}
+.star{position:absolute;background:none;border:0;box-shadow:none;padding:6px;font-size:44px;color:#ff6fa8;text-shadow:0 0 20px #ff9cc6;animation:float 2.2s ease-in-out infinite alternate}
 @keyframes float{to{transform:translateY(-22px) rotate(25deg) scale(1.2)}}
 .cards{display:flex;gap:10px;perspective:800px}
-.card{width:min(28vw,130px);height:185px;padding:8px;border-radius:14px;font-size:14px;background:repeating-conic-gradient(#3d8bff 0 15deg,#123a86 0 30deg);color:transparent;transition:transform .6s}
-.card.open{transform:rotateY(360deg);background:var(--ink);color:#061a3d}
+.card{width:min(28vw,130px);height:215px;padding:7px;border-radius:14px;font-size:13px;line-height:1.45;background:repeating-conic-gradient(#ffc4dc 0 15deg,#ffdbe9 0 30deg);color:transparent;transition:transform .6s}
+.card.open{transform:rotateY(360deg);background:#fff;color:#7a2e52}
 #env{font-size:120px;background:none;border:0;box-shadow:none;animation:float 1s infinite alternate}
-#paper{display:none;background:#eef5ff;color:#10264f;border-radius:8px;padding:24px 22px;width:min(440px,100%);text-align:left;font:600 23px/1.35 Caveat,cursive;white-space:pre-wrap;min-height:200px;max-height:calc(100% - 80px);overflow-y:auto;flex-shrink:0;box-shadow:0 0 40px #3d8bff99;transform:rotate(-1deg)}
+#paper{display:none;background:#fffafc;color:#6b2547;border-radius:8px;padding:24px 22px;width:min(440px,100%);text-align:left;font:600 23px/1.35 Caveat,cursive;white-space:pre-wrap;min-height:200px;max-height:calc(100% - 80px);overflow-y:auto;flex-shrink:0;box-shadow:0 0 40px #ff9cc699;transform:rotate(-1deg)}
 #mute{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:9;padding:7px 14px;font-size:13px}
 #score{position:fixed;top:calc(16px + env(safe-area-inset-top));left:14px;z-index:9;font-weight:700}
 .hide{display:none!important}
@@ -35,32 +35,29 @@ input{background:#04122ecc;color:var(--ink);width:min(330px,90vw);text-align:cen
 <video id="v" src="fireworks.mp4" autoplay muted loop playsinline></video>
 <div id="score">🎆 <span id="n">0</span></div><button id="mute">Sound off</button>
 
-<section class="on"><h1>The sky is waiting for you</h1><p>Turn your volume up. Something is about to explode (in a good way).</p><button id="start">Light the fuse 🧨</button></section>
+<section class="on"><h1>The sky is waiting for you, sayang</h1><p>Turn your volume up. Something is about to explode (in a good way), sayang.</p><button id="start">Light the fuse, sayang 🧨</button></section>
 <section><div id="count">3</div></section>
-<section><h1>Happy New Year 2027!</h1><p>Tap anywhere. Drag your finger. The whole sky is yours.</p><button data-next>I want more 🎇</button><button id="rain">Confetti storm 🎉</button></section>
-<section><h2>Catch 7 lucky stars</h2><p id="luck">Each one holds a gift for your year.</p><div id="box"></div><button data-next class="hide" id="s2">Make a wish ✨</button></section>
-<section><h2>Send your wish to the sky</h2><p id="wm">Write one short word or two, then launch it.</p><input id="wish" maxlength="18" placeholder="e.g. Happiness" aria-label="Your wish"><button id="launch">Launch 🚀</button><button data-next class="hide" id="s3">Read my fortune 🔮</button></section>
-<section><h2>Flip your 2027 fortunes</h2><div class="cards"><button class="card">Love finds you in small, unexpected moments 💗</button><button class="card">Something you worked hard for finally blooms 🌟</button><button class="card">More laughter, better sleep, lighter days 🌙</button></div><button data-next class="hide" id="s4">There’s a letter for you 💌</button></section>
-<section><h2 id="lt">You’ve got mail</h2><button id="env" aria-label="Open the letter">💌</button><div id="paper"></div><button data-next class="hide" id="s5">Grand finale 🎆</button></section>
-<section><h1>Shine all year long</h1><p>Hold the button and watch the sky go wild.</p><button id="hold">Hold me 🔥</button><button id="again">Play it again ↺</button></section>
+<section><h1>Happy New Year 2027, sayang!</h1><p>Tap anywhere. Drag your finger. The whole sky is yours, sayang.</p><button data-next>I want more, sayang 🎇</button><button id="rain">Confetti storm, sayang 🎉</button></section>
+<section><h2>Catch 7 lucky stars, sayang</h2><p id="luck">Each one holds a gift for your year, sayang.</p><div id="box"></div><button data-next class="hide" id="s2">Make a wish, sayang ✨</button></section>
+<section><h2>Send your wish to the sky, sayang</h2><p id="wm">Write one short word or two, then launch it, sayang.</p><input id="wish" maxlength="18" placeholder="e.g. Happiness" aria-label="Your wish"><button id="launch">Launch, sayang 🚀</button><button data-next class="hide" id="s3">Read my fortune, sayang 🔮</button></section>
+<section><h2>Flip your 2027 fortunes, sayang</h2><div class="cards"><button class="card">May you never run out of reasons to feel appreciated and cherished.</button><button class="card">May you become everything you’ve been working so hard to be.</button><button class="card">May good things come to you in ways you never expected.</button></div><button data-next class="hide" id="s4">There’s a letter for you, sayang 💌</button></section>
+<section><h2 id="lt">You’ve got mail, sayang</h2><button id="env" aria-label="Open the letter">💌</button><div id="paper"></div><button data-next class="hide" id="s5">Grand finale, sayang 🎆</button></section>
+<section><h1>Shine all year long, sayang</h1><p>Hold the button and watch the sky go wild, sayang.</p><button id="hold">Hold me, sayang 🔥</button><button id="again">Play it again, sayang ↺</button></section>
 <canvas id="c"></canvas>
 <script>
-const LETTER=`Dear you,
+const LETTER=`Happy New Year, abang sayang. Welcome to another chapter of our lives. ♡
 
-Another year is closing its last page. You made it through the loud days, the quiet days, and the ones you thought would never end.
+Thank you for being part of my 2026. Makasih udah hadir, udah nemenin hari-hariku, untuk setiap percakapan kecil, tawa, cerita random, dan semua momen yang udah kita lewatin bersama.
 
-I hope you're proud of yourself, because you should be.
+Di tahun 2027 ini, aku berharap banyak hal baik datang ke hidup kamu. Semoga semua hal yang sedang kamu usahakan bisa menemukan jalannya, semua impian kamu satu per satu bisa tercapai, dan semoga kamu selalu punya alasan untuk bahagia. May Allah always protect you, wherever you go, and make every difficult thing easier for you.
 
-In 2027, may you be brave enough to start, gentle enough with yourself to rest, and lucky enough to be surrounded by people who choose you.
+Lastly, I hope 2027 will be gentle to you, sayang. Jangan terlalu keras sama diri sendiri, jangan lupa istirahat, dan jangan pernah merasa sendirian dalam mengejar apa yang kamu impikan.
 
-Whenever the night feels too dark, remember: fireworks need the dark to shine.
+Happy New Year, once again. I'm so lucky to have you as a part of my story. Semoga tahun ini dan tahun-tahun berikutnya masih ada banyak cerita yang bisa kita tulis bersama, sayang. <3
 
-Happy New Year. 🎆
-
-With all my heart,
-Someone who's glad you're here`;
+— Naoi kesayangann kamu`;
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const v=$('#v'),c=$('#c'),x=c.getContext('2d'),col=['#3d8bff','#7fe7ff','#cfdcee','#8fa8ff','#ffffff'];
+const v=$('#v'),c=$('#c'),x=c.getContext('2d'),col=['#ff5c9d','#ff85b8','#c77dff','#ff9e8a','#e0457b'];
 let W,H,P=[],R=[],n=0,i=0,ac,mute=true,last=0;
 function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();onresize=size;
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
@@ -68,7 +65,7 @@ function tone(f,d,t='sine',g=.12){if(mute||!ac)return;const o=ac.createOscillato
 function burst(X,Y,m=70){const a=pick(col),b=pick(col),heart=Math.random()<.18;for(let k=0;k<m;k++){const t=k/m*6.283,s=rnd(2,6);let dx=Math.cos(t)*s,dy=Math.sin(t)*s;if(heart){dx=16*Math.sin(t)**3/4;dy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/4}P.push({x:X,y:Y,dx,dy,l:1,c:k%2?a:b,r:rnd(1.5,3),g:.05})}$('#n').textContent=++n;tone(rnd(130,260),.5,'triangle',.18)}
 function rocket(X=rnd(30,W-30),Y=rnd(60,H*.5)){R.push({x:X,y:H,t:Y});tone(900,.3,'sine',.04)}
 function confetti(){for(let k=0;k<200;k++)P.push({x:rnd(0,W),y:rnd(-H,0),dx:rnd(-1,1),dy:rnd(2,5),l:2,c:pick(col),r:rnd(2,5),g:.01})}
-(function loop(){x.clearRect(0,0,W,H);R=R.filter(r=>{r.y-=11;P.push({x:r.x,y:r.y,dx:rnd(-.5,.5),dy:1,l:.4,c:'#cfdcee',r:2,g:0});if(r.y>r.t)return true;burst(r.x,r.y)});
+(function loop(){x.clearRect(0,0,W,H);R=R.filter(r=>{r.y-=11;P.push({x:r.x,y:r.y,dx:rnd(-.5,.5),dy:1,l:.4,c:'#ff85b8',r:2,g:0});if(r.y>r.t)return true;burst(r.x,r.y)});
 P=P.filter(p=>{if(p.tx!==undefined){p.x+=(p.tx-p.x)*.06;p.y+=(p.ty-p.y)*.06;p.l-=.006}else{p.x+=p.dx;p.y+=p.dy;p.dx*=.97;p.dy=p.dy*.98+p.g;p.l-=.014}x.globalAlpha=Math.max(0,Math.min(1,p.l*Math.random()+p.l/2));x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();return p.l>0});requestAnimationFrame(loop)})();
 setInterval(()=>{if(!document.hidden&&i>1&&i!==6)rocket()},1300);
 addEventListener('pointerdown',e=>{if(!e.target.closest('button,input,#paper'))rocket(e.clientX,e.clientY)});
@@ -79,9 +76,9 @@ function sound(on){mute=!on;v.muted=mute;v.play().catch(()=>{});$('#mute').textC
 $('#mute').onclick=()=>{ac=ac||new AudioContext();ac.resume();sound(mute)};
 $('#start').onclick=()=>{ac=ac||new AudioContext();sound(true);go(1);let k=3;$('#count').textContent=k;const t=setInterval(()=>{if(--k){$('#count').textContent=k;tone(600,.2,'square');rocket()}else{clearInterval(t);go(2);confetti();for(let j=0;j<12;j++)setTimeout(rocket,j*120)}},900)};
 $('#rain').onclick=confetti;
-const luck=['A year full of good news 📬','Friends who stay 🤝','Money that keeps coming 💰','A healthy body and calm mind 🌿','One big dream comes true 🏆','Trips you’ll never forget ✈️','So much love 💞'];
+const luck=['May your heart always feel at ease.','May you always stay healthy.','May you always find reasons to smile.','May all your dreams come true.','May you always feel loved.','May you never stop believing in yourself.','May we create more beautiful memories together.'];
 function stars(){$('#box').innerHTML='';let got=0;luck.forEach((t,k)=>{const b=document.createElement('button');b.className='star';b.textContent='✦';b.setAttribute('aria-label','Lucky star');b.style.cssText=`left:${(k%3)*33+rnd(2,16)}%;top:${(k/3|0)*30+rnd(2,10)}%;animation-delay:-${rnd(0,2)}s`;b.onclick=e=>{const r=b.getBoundingClientRect();burst(r.x+30,r.y+30);b.remove();$('#luck').textContent=t;if(++got===7){$('#s2').classList.remove('hide');confetti()}};$('#box').append(b)})}stars();
-$('#launch').onclick=()=>{const w=$('#wish').value.trim()||'Happiness';$('#wish').blur();const o=document.createElement('canvas');o.width=W;o.height=120;const g=o.getContext('2d');g.font='700 '+Math.min(72,W*1.5/w.length)+'px Quicksand';g.textAlign='center';g.fillText(w,W/2,85,W-20);const d=g.getImageData(0,0,W,120).data;for(let Y=0;Y<120;Y+=4)for(let X=0;X<W;X+=4)if(d[(Y*W+X)*4+3]>128)P.push({x:W/2,y:H,tx:X,ty:Y+50,l:1.6,c:pick(col),r:2});tone(1000,.8);setTimeout(()=>{rocket(W*.2,H*.4);rocket(W*.8,H*.4);$('#wm').textContent='Your wish is up there now. The stars are on it.';$('#s3').classList.remove('hide')},1400)};
+$('#launch').onclick=()=>{const w=$('#wish').value.trim()||'Happiness';$('#wish').blur();const o=document.createElement('canvas');o.width=W;o.height=120;const g=o.getContext('2d');g.font='700 '+Math.min(72,W*1.5/w.length)+'px Quicksand';g.textAlign='center';g.fillText(w,W/2,85,W-20);const d=g.getImageData(0,0,W,120).data;for(let Y=0;Y<120;Y+=4)for(let X=0;X<W;X+=4)if(d[(Y*W+X)*4+3]>128)P.push({x:W/2,y:H,tx:X,ty:Y+50,l:1.6,c:pick(col),r:2});tone(1000,.8);setTimeout(()=>{rocket(W*.2,H*.4);rocket(W*.8,H*.4);$('#wm').textContent='Your wish is up there now. The stars are on it, sayang.';$('#s3').classList.remove('hide')},1400)};
 all('.card').forEach(b=>b.onclick=e=>{b.classList.add('open');burst(e.clientX,e.clientY,40);if(all('.card.open').length===3)$('#s4').classList.remove('hide')});
 let typing;
 $('#env').onclick=()=>{const p=$('#paper'),a=[...LETTER];let k=0;$('#env').classList.add('hide');$('#lt').classList.add('hide');p.style.display='block';confetti();typing=setInterval(()=>{p.textContent+=a[k++];if(k%3===0)tone(1400,.03,'square',.02);p.scrollTop=p.scrollHeight;if(k>=a.length)done()},38);p.onclick=()=>{p.textContent=LETTER;done()};function done(){clearInterval(typing);$('#s5').classList.remove('hide')}};
